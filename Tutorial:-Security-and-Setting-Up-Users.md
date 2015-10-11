@@ -36,4 +36,6 @@ will only allow callers to shut down the server cluster (with the "shutdown_serv
 
 Change permissions on the _dirb_methods.json file, so that it is only writeable by root.
 
-Shared secrets are also stored in the directory pointed to by DIRB_AUTHPATH.  For each user, there will be a <user>.bin file containing random bits.  If you wish to create these files for your users, you may; otherwise the directory will be populated automatically as users attempt to access the server for the first time.  Because of this, the directory pointed to by DIRB_AUTHPATH needs to be writeable.
+Shared secrets are also stored in the directory pointed to by DIRB_AUTHPATH.  For each user, there will be a {username}.bin file containing random bits.  If you wish to create these files for your users, you may; otherwise the directory will be populated automatically as users attempt to access the server for the first time.  Because of this, the directory pointed to by DIRB_AUTHPATH needs to be writeable.
+
+If you do choose to create or manipulate any {username}.bin file, be sure to leave it such that it is only readable and writeable by the user it represents.
