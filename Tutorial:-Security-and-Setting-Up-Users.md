@@ -35,7 +35,7 @@ For example, the _dirb_methods.json file containing:
 
 will only allow callers to shut down the server cluster (with the "shutdown_server" function on the servers) if they are a member of the sys or root groups, or if their username is mpatel.  If the _dirb_methods.json file were empty then any user would be allowed to run any function.
 
-Change permissions on the _dirb_methods.json file, so that it is only writeable by root.
+Change permissions on the _dirb_methods.json file, so that it is only writeable by root.  If you change this file in the future, while the system is live; it might take as long as 15 minutes for the changes to be reread by all the clients and servers.  See the DIRBSERVER_PERMISSIONS_EXPIRY configuration variable from the dirb.conf module.
 
 Shared secrets are also stored in the directory pointed to by DIRB_AUTHPATH.  For each user, there will be a {username}.bin file containing random bits.  If you wish to create these files for your users, you may; otherwise the directory will be populated automatically as users attempt to access the server for the first time.  Because of this, the directory pointed to by DIRB_AUTHPATH needs to be writeable.
 
