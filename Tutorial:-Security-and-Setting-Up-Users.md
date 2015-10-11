@@ -26,6 +26,7 @@ The file should be in the form:
 
     {
       <method> : { "groups" : [<group0>, <group1>], "users" : [<user0>, <user1>] },
+      <method> : { "groups" : [<group0>, <group1>], "users" : [<user0>, <user1>] }
     }
 
 For example, the _dirb_methods.json file containing:
