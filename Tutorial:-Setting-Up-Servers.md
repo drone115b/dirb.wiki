@@ -31,8 +31,6 @@ Here is an example of a startup script:
     import dirb.conf
 
     import os
-    import logging
-    import copy
     import socket
 
     import wsgiserver # CherryPy WSGI server
@@ -58,7 +56,7 @@ Here is an example of a startup script:
         xmlrpc_app.set_shutdown_callable(wsgi_server.stop)
         wsgi_server.start()
 
-You may configure the server, either using environment variables, or my setting arguments in the configuration dictionary in the startup script.  For a full list of options, it is best to check the dirb.conf module.
+You may configure the server, either using environment variables, or by setting arguments in the configuration dictionary in the startup script.  For a full list of options, it is best to check the dirb.conf module.
 
 All the servers can be shut down by a single call to the shutdown_servers() function through the RemoteClient class.  You might wish to write a convenience script for doing this that is only executable by root or system administrators.   There are other security considerations: please read the tutorial on setting up security for your server.
 
