@@ -2,13 +2,74 @@
 
 Perhaps the single most important component of the dirb system is the schema document.  This defines the directory structure and characteristics of its operation.  You should not rush into implementing the schema document.  Just as with designing the schema for a relational database, designing your dirb schema will have a long-lasting impact on the flexibility of the system you set up.
 
-It should be noted that the schema document is not a facility-global configuration.  You will notice that the document is fed into each client (in a compiled form) upon instantiation.  In this way, you can have very many different schemas in your environment -- perhaps a different schema for each project.  However, you should try to design the schemas to be compatible so that your tools operate successfully across different directory structures in your facility.
+It should be noted that the schema document is not a facility-global configuration.  You will notice that the document is fed into each client (in a compiled form) upon instantiation.  In this way, you can have very many different schemas in your environment -- perhaps a different schema for each project.  However, you should try to design the schemas to be compatible so that your tools operate successfully across different directory structures in your facility.  In this document, you will learn how to do this.
 
+# Important Concepts
 
-# What is in a Schema
+Let's look at a simple path:
 
-# More on Bookmarks
+    /projects/jaws15/asset/vehicle/biggerboat
 
-# Examples & Best Practices
+We might be able to abstract the path a little bit:
+
+    /projects/{show}/asset/{assettype}/{assetname}
+
+where
+
+    show = jaws15
+    assettype = vehicle
+    assetname = biggerboat
+
+Looking at this, there are parts of the path that don't change.  The "projects" and "asset" parts are _fixed_ because they do not vary.
+
+However, we have identified parts that might change between projects or even within the same project. These are said to be _parameterized._  In our example, there are three parameters: show, assettype and assetname.  These have the values, jaws15, vehicle and biggerboat, respectively.
+
+If it is useful to you to think about your directory structures in this way, then it is very likely that dirb can help you manage those directory structures.
+
+# The Components of the Schema
+
+Let's revisit our example of a simple abstracted path:
+
+    /projects/{show}/asset/{assettype}/{assetname}
+
+A _level_ is defined as one part of the path.  The given path consists of five levels: projects, {show}, asset, {assettype} and {assetname}.  Three of the levels are _parameterized_ because they can vary in value.  These are {show}, {assettype} and {assetname}.
+
+A parameterized level might be constrained to be a member of a limited set.  For example, the assettype parameter might only be allowed to be one of the following values: vehicle, prop, stage, character.  We use the term _collection_ to refer to a strictly-defined set of possible values.  In this case, let's say that we'll define a collection named assettypes, with the values, vehicle, prop, stage, and character.   We'll define the parameterized level, assettype as being constrained to the collection, assettypes.
+
+So far so good.
+
+Now let's think about how this simple path might be used.  As you will see in other tutorials, dirb allows you to search the directory structure to find locations of interest.  Let's say that there's a particular level that we believe will be frequently sought.  We might consider tagging this level with a _bookmark._  The bookmark will make it easier to find the level later.
+
+Be careful about dropping bookmarks everywhere.  A good analogy with relational databases is: you don't want to index every field in the table.  With dirb, you don't want to bookmark every level in the directory structure.  You really need to think about your work flow.  What levels in the directory structure are really important to be able to find quickly?
+
+In our case, let's say that we want the lowest level to have a bookmark.  It's important because we will store all the information for the asset in that directory.  (That information might, in fact, consist of subdirectories that dirb doesn't really need to know about.)  Let's define a bookmark "assetroot" at the assetname level.
+
+Now, think about this: what if the directory structure changes?
+
+Let's say we have an alternative path:
+
+    /assets/{assettype}/{assetname}/{show}
+
+It's still a valid directory structure for storing the kind of information that our earlier directory structure could store.  In this case, if we put an "assetroot" bookmark at the "show" level, then we can still find the directory that contains the information for the asset.
+
+This is the important message: when you're dropping bookmarks into your directory structure, make sure to design for change.  Imagine alternative directory structures to the one your are implementing.  If the bookmark still makes sense in the alternative directory structure, then it's probably good.  If the bookmark does not make sense in an alternative directory structure, then the bookmark might not be appropriate.
+
+Now, let's discuss _attributes._   A level can have one or more attributes, each of which is a key-value piece of data.  Attributes can be specific to a level, or they can be inherited as we travel to lower levels in the structure.  Attributes that stay only at one level are called _local attributes._  Attributes that are passed to lower levels are called _tree attributes._   If a local attribute conflicts with a tree attribute, the local attribute wins.
+
+Bookmarks are good for finding specific levels, but tree attributes are useful for marking entire subtrees for easy identification.   Attributes can also be used in tricky situations where a bookmark doesn't work exactly the way you want it to.
+
+A dirb schema also has _globals_.  Globals are key-value pairs, like attributes; but globals are not associated with any particular level.  Globals are associated with the directory structure itself.  For example, you might choose to have a "version" global which allows you to track the chronology of your directory structure.  After all, directory structures change over time.  One of the intents of dirb is to allow directory structures to change, within reason, without difficulty.
+
+Dirb also manages permissions and ownership for directories.  As a result, each level can have an optional user, group and permissions specified.  If these are not specified for a level, they are inherited from the parent level.
+
+The last concept to understand is that a dirb directory structure is organized into _rules._  A rule is an ordered sequence of levels.  Again, here is a simple example we keep referring to:
+
+    /projects/{show}/asset/{assettype}/{assetname}
+
+This sequence of five levels can be expressed as one rule.  The dead give-away that only one rule is necessary is that the example can be easily communicated on one line, with three parameterizations.
+
+Rules allow you to think about your directory structures almost as if they were grammars in a computer language.  Rules can defer to other rules to form rich and complex trees of directories.
+
+# Putting It All Together
 
 This document is a work in progress.
