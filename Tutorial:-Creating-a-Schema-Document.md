@@ -72,4 +72,48 @@ Rules allow you to think about your directory structures almost as if they were 
 
 # Putting It All Together
 
-This document is a work in progress.
+In your environment, you will probably want your schema documents to live on disk.  You'll likely write a site-specific function to load a schema document from disk and instantiate a client object for your developers to use.  To facilitate flexibility in how you manage schemas in your environment, dirb does not impose a particular file format or convention upon how a schema document is stored.
+
+Technically the schema is a regular python directory structure. When you load the serialized data structure from disk, you'll need to use the dirb.ds.compile_dir_structure() function to prepare it before you pass it to a dirb client constructor.  When you store it, you'll probably want to write it to a common serialization such as YAML or JSON, whichever is best for your environment.
+
+Even though the schema is an ordinary data structure, it still has a strongly defined structure.  In this section, we'll take the concepts from the last section and use them to implement a schema document.
+
+Once again, here is a directory structure that we want to encode into a schema document:
+
+    /projects/{show}/asset/{assettype}/{assetname}
+
+For the sake of example, we'll present the schema document in JSON format.
+
+We already established that our schema does not have any globals:
+
+    {
+        "globals" : {} 
+    }
+
+We needed an assettype collection to define our asset types:
+
+    
+    {
+        "globals" : {} ,
+        "collections" : { "assettype" : ["vehicle", "prop", "stage", "character"] }
+    }
+
+And we know that we have one rule with five levels:
+
+    {
+        "globals" : {} ,
+        "collections" : { "assettypes" : ["vehicle", "prop", "stage", "character"] },
+        "rules" : {  
+            "ROOT" : [
+                [ "FixedLevel", {"name":"projects"} ],
+                [ "ParameterizedLevel", {"key":"show"}],
+                [ "FixedLevel", {"name":"asset"} ],
+                [ "ParameterizedLevel", {"key":"assettype", "collection":"assettypes"}],
+                [ "ParameterizedLevel", {"key":"assetname", "bookmarks":["assetroot"]}]
+            ]
+        }
+     }
+
+None of our levels have attributes and we did not discuss specialized permissions, but these can be added to the appropriate dictionaries for the levels in question. If we had more than one rule, they would be chained together using "BranchLevel" levels.  For more information about how to do these things, you might look at the dirb.ds module, or you can also refer to examples in the unit tests that are included with the dirb distribution.
+
+
