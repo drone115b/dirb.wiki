@@ -20,7 +20,7 @@ Depending on your network environment, you might need to specify the full domain
 
 Next, you need to download and install a WSGI server over which the application will run.  I recommend the [CherryPy WSGI server](http://docs.cherrypy.org/en/latest/advanced.html#host-a-foreign-wsgi-application-in-cherrypy).  Here is [download](http://svn.cherrypy.org/trunk/cherrypy/wsgiserver/) link.  It is a multi-threaded WSGI server written entirely in python.  It is very easy to use and to install.
 
-Next, you will need to create a startup script.  Some administrators might choose to run this script from the init.d so the server will begin when the machine boots up.
+Next, you will need to create a startup script.  Some administrators might choose to run this script from the init.d so the server will begin when the machine boots up.  The server should run as root user.
 
 Here is an example of a startup script:
 
