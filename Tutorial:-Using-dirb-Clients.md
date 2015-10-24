@@ -25,6 +25,11 @@ The RemoteClient class constructor also requires a configuration dictionary.  Yo
         mydirbwrappers.get_dirb_root()
     )
 
+Once you have a client object, you might conduct a search operation, using the search_paths() function.  There are a couple interesting things to note.  
 
-This document is a work in progress.
+First, search_paths() takes as an argument a search expression. This is a specialized s-expression which implements the predicates you need to filter paths and return the ones that you're interested in.  Please refer to the reference wiki page on search expressions for more information.
+
+Second, search_paths() returns a PathTraversalContext object.  This object has fields such as "path" and "bookmarks" which further help to describe the location you've found.  The PathTraversalContext class is defined in the dirb.ds module, and you can look there for more information.  PathTraversalContext objects are used elsewhere as well, because they are a nice way to communicate all the various details of a path in the directory structure.
+
+Please see the reference wiki pages for more detail about the operations exposed through client methods.
 
