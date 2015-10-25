@@ -87,7 +87,7 @@ See also reference wiki page on search expressions.
 RemoteClients have all the methods of the LocalClient, but add additional methods that require the services of the server.  The permissions on the server are strict, so if a user does not have permissions to run a particular function, then it their requests to execute the function will be denied.
 
 ### create_paths( createexpr )
-Returns a list of PathTraveralContext objects, one for each path that was created from the given creation expression.
+Returns a list of paths that were created from the given creation expression.
 See also depict_paths().
 See also reference wiki page on creation expressions.
 
