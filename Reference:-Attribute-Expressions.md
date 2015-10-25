@@ -20,6 +20,6 @@ For example, here is a line of JSON from a dirb schema:
                 
 The directory is parameterized by the key, "user".  It could have a value such as "stevejobs".
 
-The permissions on the directory are set, so that the the user-owner of the directory is the same as the value for the parameter "user".  So, in this case, dirb will attempt to set the permissions on the directory so that user "stevejobs" as read and write permissions, members of the "shotdept" group will be able to read from the directory but all others will have no access privileges.
+The permissions on the directory are set, so that the the user-owner of the directory is the same as the value for the parameter "user".  So, in this case, dirb will attempt to set the permissions on the directory so that user "stevejobs" has read and write permissions. Members of the "shotdept" group will be able to read from the directory, but all others will have no access privileges.
 
 Of course, you do not need to use an attribute expression to set the user or group.  You can use a plain string instead.
