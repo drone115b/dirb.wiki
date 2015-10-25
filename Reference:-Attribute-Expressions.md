@@ -5,13 +5,13 @@ Directory levels in dirb schemas can have permissions and ownership specified.  
 There are three functions supported, 
 
 
-### (attribute <key>)
+### (attribute {key})
 Returns the attribute value associated with the key for this directory level.
 
-### (env <key>)
+### (env {key})
 Returns the environment variable value associated with the environment variable listed.
 
-### (parameter <key>)
+### (parameter {key})
 Returns the parameter value associated with the key for this directory level.
 
 For example, here is a line of JSON from a dirb schema:
