@@ -14,12 +14,12 @@ Here is a description of PathTraversalContext fields:
 
 * attribute : a dictionary giving the attributes associated with this directory level
 * bookmarks : a list of bookmarks associated with this directory level
+* collections : a dictionary indicating which parameters have values constrained to collections.
+* group : permissions, the group of the directory (as indicated by the schema, not by what is on disk.)
 * parameters : a dictionary giving the names and values of the parameterization to this path.
 * path : a file system path to this directory
-* collections : a dictionary indicating which parameters have values constrained to collections.
-* user : permissions, the owner of the directory (as indicated by the schema, not by the actual ownership on disk.)
-* group : permissions, the group of the directory (as indicated by the schema, not by what is on disk.)
 * permissions : the access permissions (as indicated by the schema, not by what is on disk.)
+* user : permissions, the owner of the directory (as indicated by the schema, not by the actual ownership on disk.)
 
 # LocalClient
 
@@ -86,12 +86,12 @@ See also reference wiki page on search expressions.
 
 RemoteClients have all the methods of the LocalClient, but add additional methods that require the services of the server.  The permissions on the server are strict, so if a user does not have permissions to run a particular function, then it their requests to execute the function will be denied.
 
-### create_paths_directories( createexpr )
+### create_paths( createexpr )
 Returns a list of paths that were created from the given creation expression.
 See also depict_paths().
 See also reference wiki page on creation expressions.
 
-### shutdown_server(user)
+### shutdown_server()
 Shuts down all the dirb servers in the cluster.
 
 
