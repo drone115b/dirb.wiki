@@ -29,7 +29,7 @@ Constructor for the LocalClient object.
 * startingpath: the root directory under which the managed directory structure is located.
 
 ### depict_paths( createexpr )
-Returns one or more PathTraveralContext objects that match the given creation expression.
+Returns a list of PathTraveralContext objects that match the given creation expression.
 Paths don't necessarily exist on the file system, the file system is not referenced.
 This is useful in simulating creation operations.
 See also search_paths().
@@ -75,7 +75,7 @@ Returns all the names of rules in the schema document
 
 ### search_paths( searchexpr )
 Primary interface for searching directory structures.
-Returns one or more PathTraveralContext objects that match
+Returns a list of PathTraveralContext objects that match
 the given search expression.
 Returns only paths that exist on the file system.
 See also depict_paths().
@@ -87,7 +87,7 @@ See also reference wiki page on search expressions.
 RemoteClients have all the methods of the LocalClient, but add additional methods that require the services of the server.  The permissions on the server are strict, so if a user does not have permissions to run a particular function, then it their requests to execute the function will be denied.
 
 ### create_paths( createexpr )
-Returns a list of PathTraveralContexts, one for each path that was created from the given creation expression.
+Returns a list of PathTraveralContext objects, one for each path that was created from the given creation expression.
 See also depict_paths().
 See also reference wiki page on creation expressions.
 
