@@ -142,7 +142,7 @@ If we had more than one rule, they would be chained together using "BranchLevel"
         }
     }
 
-In this case, a formatted level is used to create a directory name like 999x010 from parameters with the keys "sequence" and "shot", and with the corresponding values "999" and "010".  Another formatted level is used with the asset subtree, so you could have a directory named "character_bob" with parameters giving "character" as the "assettype" and "bob" as the "assetname".  The format string of this level type uses a syntax that is similar to the syntax used by the python language string-format method.
+In this case, a formatted level is used to create a directory name like 999x010 from parameters with the keys "sequence" and "shot", and with the corresponding values "999" and "010".  Another formatted level is used with the asset subtree, so you could have a directory named "chr_bob" with parameters giving "chr" as the "assettype" and "bob" as the "assetname".  The format string of this level type uses a syntax that is similar to the syntax used by the python language string-format method.
 
 The branch level at the bottom of the root rule allows for the separate asset subtree and sequence subtree.
 
