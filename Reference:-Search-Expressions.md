@@ -34,6 +34,16 @@ The parameters' values will be used for the keys specified.  If a path does not 
 The "not parameters" operation takes one or more arguments, which are 2-tuples of key-value pairs.
 The parameters' values will be used for the keys specified; if the directory has a key-value pair that matches the specification for the not-parameters operation, then it will be rejected.  If a path does not have a particular key, then it will still pass.  If the path has extra parameters beyond those given in the "parameters" operation, it will also pass.  In this way, this operation is very permissive.
 
+# Glob Syntax
+
+The value arguments for attributes, not-attributes, parameters, not-parameters, bookmark and not-bookmark use a "glob" syntax.  For example, the characters "*" and "?" can be used to specify wildcards.   For example, the expression:
+
+### (parameters (show s*))
+
+Will match any directory that either does not have a "show" parameter, or that has a "show" parameter who's value starts with an 's' character.
+
+You can still give explicit strings to match by not using these wildcard characters.
+
 # Example
 
 ### (and (bookmark workarea) (parameters (show diehard)(sequence elevator)(shot dh_503_779)))
