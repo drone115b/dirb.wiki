@@ -13,11 +13,15 @@ The "and" operation takes two or more argument and returns "true" if all of them
 The "attributes" operations takes one or more arguments, which are 2-tuples of key-value pairs.
 A subtree of the directory structure will be navigated if all of the attributes listed have the corresponding values listed.
 
+### (-attributes ({key1} {value1}) ({key2} {value2}) ... )
+The "not attributes" operations takes one or more arguments, which are 2-tuples of key-value pairs.
+A subtree of the directory structure will be navigated if the directory either does not have the attribute key specified, or if the value associated with that key does not match the value specified.
+
 ### (bookmark {value})
 The "bookmark" operations takes one argument, the name of a bookmark.  A subtree of the directory structure will be navigated if it leads toward the bookmark named by the argument.
 
-### (not {expr1})
-The "not" operation takes any number of arguments.  It returns the opposite of the predicate value of its argument expression.  Unlike other operations, the expression does not need to be separated by parenthesis.  For example, "(not bookmark workarea)" is a valid expression.  Use of this operator is not recommended at the current time; it frequently does not operate in an intuitive manner.
+### (-bookmark {value})
+The "not bookmark" operations takes one argument, the name of a bookmark.  A directory level will be rejected if it has a bookmark with the value specified.
 
 ### (or {expr1} {expr2} ... )
 The "or" operation takes two or more arguments and returns "true" if any of them are true.
@@ -26,8 +30,9 @@ The "or" operation takes two or more arguments and returns "true" if any of them
 The "parameters" operation takes one or more arguments, which are 2-tuples of key-value pairs.
 The parameters' values will be used for the keys specified.  If a path does not have a particular key, then it will still pass.  If the path has extra parameters beyond those given in the "parameters" operation, it will also pass.  In this way, this operation is very permissive.
 
-### (pass)
-This returns "true".
+### (-parameters ({key1} {value1}) ({key2} {value2}) ... )
+The "not parameters" operation takes one or more arguments, which are 2-tuples of key-value pairs.
+The parameters' values will be used for the keys specified; if the directory has a key-value pair that matches the specification for the not-parameters operation, then it will be rejected.  If a path does not have a particular key, then it will still pass.  If the path has extra parameters beyond those given in the "parameters" operation, it will also pass.  In this way, this operation is very permissive.
 
 # Example
 
