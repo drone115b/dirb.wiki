@@ -56,7 +56,7 @@ This is the important message: when you're dropping bookmarks into your director
 
 Now, let's discuss _attributes._   A level can have one or more attributes, each of which is a key-value piece of data.  Attributes can be specific to a level, or they can be inherited as we travel to lower levels in the structure.  Attributes that stay only at one level are called _local attributes._  Attributes that are passed to lower levels are called _tree attributes._   If a local attribute conflicts with a tree attribute, the local attribute wins.
 
-Bookmarks are good for finding specific levels, but tree attributes are useful for marking entire subtrees for easy identification.   Attributes can also be used in tricky situations where a bookmark doesn't work exactly the way you want it to.
+Bookmarks are good for finding specific levels, but tree attributes are useful for marking entire subtrees for easy identification.   Because attributes can be associated with individual levels, they can do everything that bookmarks can do.  Bookmarks are made available as a convenience, but a "best practice" is to use attributes instead of bookmarks as much as possible.
 
 A dirb schema also has _globals_.  Globals are key-value pairs, like attributes; but globals are not associated with any particular level.  Globals are associated with the directory structure itself.  For example, you might choose to have a "version" global which allows you to track the chronology of your directory structure.  After all, directory structures change over time.  One of the intents of dirb is to allow directory structures to change, within reason, without difficulty.
 
@@ -76,7 +76,7 @@ In your environment, you will probably want your schema documents to live on dis
 
 Technically the schema is a regular python directory structure. When you load the serialized data structure from disk, you'll need to use the dirb.ds.compile_dir_structure() function to prepare it before you pass it to a dirb client constructor.  When you store it, you'll probably want to write it to a common serialization such as YAML or JSON, whichever is best for your environment.
 
-Even though the schema is an ordinary data structure, it still has a strongly defined structure.  In this section, we'll take the concepts from the last section and use them to implement a schema document.
+Even though the schema is an ordinary data structure, it still has a strongly defined format.  In this section, we'll take the concepts from the last section and use them to implement a schema document.
 
 Once again, here is a directory structure that we want to encode into a schema document:
 
@@ -114,6 +114,38 @@ And we know that we have one rule with five levels:
         }
      }
 
-None of our levels have attributes and we did not discuss specialized permissions, but these can be added to the appropriate dictionaries for the levels in question. If we had more than one rule, they would be chained together using "BranchLevel" levels.  For more information about how to do these things, you might look at the dirb.ds module, or you can also refer to examples in the unit tests that are included with the dirb distribution.
+# More Advanced Features
+
+None of our levels have attributes and we did not discuss specialized permissions, but these can be added to the appropriate dictionaries for the levels in question. Here is an example:
+
+    ['ParameterizedLevel', { "key":'user', 'bookmarks':['workarea'], 'user':'(parameter user)', 'group':'shotdept', 'permissions':'rwxr-x---' }]
+                
+When this level is created, a user-owner, group-owner and permissions will be set for the directory.  See the wiki page on permissions expressions for more information.
+
+If we had more than one rule, they would be chained together using "BranchLevel" levels.  A FormattedLevel can be used in situations where more than one parameter is used to create a directory name, or in situations where the directory name is some kind of reformatting of the base parameter name.  Here is an example:
+
+    { 
+      'collections' : {"department":["animation","lighting"], 'assettype':['veh','chr','set','prp']},
+      'rules' : {
+        'ROOT' : [
+                ['ParameterizedLevel', { "bookmarks":["showroot"], "key":'show'}],
+                ['BranchLevel', {"rules":["sequence","asset"]}],
+            ],
+        'sequence' :[
+                ['FormattedLevel', { 'format': "{}x{}", "keys":['sequence','shot'] , 'treeattributes':{'areatype':'shots'}}],
+                ['ParameterizedLevel', { "key":'dept', "collection":"department", 'bookmarks':['workarea']}]
+            ],
+        'asset' : [
+                ['FormattedLevel', { 'format': "{}_{}", "keys":['assettype','assetname'] , 'collections':{'assettype':'assettype'}, 'bookmarks':['assetroot'], 'treeattributes':{'areatype':'assets'}}],
+                ['ParameterizedLevel', { "key":'dept', "collection":"department", 'bookmarks':['workarea']}]
+            ]
+        }
+    }
+
+In this case, a formatted level is used to create a directory name like 999_010 from parameters with the keys "sequence" and "shot", and with the corresponding values "999" and "010".  Another formatted level is used with the asset subtree, so you could have a directory named "character_bob" with parameters giving "character" as the "assettype" and "bob" as the "assetname".
+
+The branch level at the bottom of the root rule allows for the separate asset subtree and sequence subtree.
+
+For more information about how to do these things, you might look at the dirb.ds module, or you can also refer to examples in the unit tests that are included with the dirb distribution.
 
 
